@@ -1,1 +1,5 @@
-**/input.txt
+# puzzle inputs are personal; samples are committed
+**/inputs/*.txt
+!**/inputs/*.test.txt
+
+target/
