@@ -18,6 +18,7 @@ My solutions to [Advent of Code](https://adventofcode.com), organized by year, t
 └── rust/                 # Cargo.toml, src/bin/day01.rs, ...
 templates/                # starting point for a new day, per language
 justfile                  # run, new, input, check
+Cargo.toml                # workspace of every <year>/rust, so rust-analyzer works from the repo root
 ```
 
 - One year can hold several languages side by side; they all share `<year>/inputs/`.

@@ -1,0 +1,4 @@
+# Every <year>/rust project is a member, so rust-analyzer finds them all from the repo root.
+[workspace]
+members = ["*/rust"]
+resolver = "3"

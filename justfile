@@ -19,7 +19,7 @@ run year lang day mode="input":
     cd "{{justfile_directory()}}/{{year}}/{{lang}}"
     case "{{lang}}" in
       go)   go run "./$d" < "$in" ;;
-      rust) cargo run -q --release --bin "$d" < "$in" ;;
+      rust) cargo run -q --release -p "aoc{{year}}" --bin "$d" < "$in" ;;
       *)    echo "no runner for language '{{lang}}'" >&2; exit 1 ;;
     esac
 
@@ -35,6 +35,7 @@ new year lang day:
         [ -f "$proj/go.mod" ] || { mkdir -p "$proj"; (cd "$proj" && go mod init "aoc{{year}}"); }
         src="$root/templates/main.go"; dst="$proj/$d/main.go" ;;
       rust)
+        # picked up automatically by the root workspace (members = ["*/rust"])
         [ -f "$proj/Cargo.toml" ] || { mkdir -p "$proj"; printf '[package]\nname = "aoc{{year}}"\nversion = "0.1.0"\nedition = "2024"\n\n[dependencies]\n' > "$proj/Cargo.toml"; }
         src="$root/templates/main.rs"; dst="$proj/src/bin/$d.rs" ;;
       *) echo "no template for language '{{lang}}'" >&2; exit 1 ;;
@@ -64,4 +65,5 @@ check:
     set -euo pipefail
     cd "{{justfile_directory()}}"
     for m in */go/go.mod; do (cd "$(dirname "$m")" && echo "== $(dirname "$m")" && go vet ./...); done
-    for c in */rust/Cargo.toml; do (cd "$(dirname "$c")" && echo "== $(dirname "$c")" && cargo build -q); done
+    # check, not build: years share a workspace target/ and reuse bin names like day01
+    echo "== rust workspace" && cargo check -q --workspace
