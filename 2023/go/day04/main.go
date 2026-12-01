@@ -1,15 +1,23 @@
 package main
 
 import (
-  _ "embed"
+  "io"
+  "os"
   "fmt"
   "sort"
   "strings"
   "strconv"
 )
 
-//go:embed input.txt
-var input string
+var input = readInput()
+
+func readInput() string {
+  b, err := io.ReadAll(os.Stdin)
+  if err != nil {
+    panic(err)
+  }
+  return string(b)
+}
 var lines []string
 
 func init() {

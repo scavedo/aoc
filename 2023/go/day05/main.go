@@ -1,15 +1,23 @@
 package main
 
 import (
-	_ "embed"
+	"io"
+	"os"
 	"fmt"
 	"math"
 	"strconv"
 	"strings"
 )
 
-//go:embed input.txt
-var input string
+var input = readInput()
+
+func readInput() string {
+  b, err := io.ReadAll(os.Stdin)
+  if err != nil {
+    panic(err)
+  }
+  return string(b)
+}
 var lines []string
 
 var almanac map[string]Mapper

@@ -1,5 +1,12 @@
+use std::io::Read;
 
-pub fn run(file: &str) {
+fn main() {
+    let mut input = String::new();
+    std::io::stdin().read_to_string(&mut input).unwrap();
+    run(&input);
+}
+
+fn run(file: &str) {
     let reports = file
         .lines()
         .map(|line| {

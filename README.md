@@ -1,10 +1,39 @@
 # Advent of Code
 
-My solutions to [Advent of Code](https://adventofcode.com), one folder per year.
+My solutions to [Advent of Code](https://adventofcode.com), organized by year, then language.
 
-| Year | Language | Folder | Run |
-|------|----------|--------|-----|
-| 2024 | Rust | [`2024/`](2024/rust) | `cd 2024/rust && cargo run -- d<day> [test]` |
-| 2023 | Go | [`2023/`](2023) | `cd 2023 && ./runner.sh <day>` |
+| Year | Languages |
+|------|-----------|
+| 2024 | [Rust](2024/rust/src/bin) |
+| 2023 | [Go](2023/go) |
 
-Puzzle inputs (`input.txt`) are not committed, per the AoC author's request. Drop your own input next to each day's solution.
+## Layout
+
+```
+<year>/
+├── inputs/
+│   ├── day01.txt         # personal puzzle input (gitignored)
+│   └── day01.test.txt    # sample from the puzzle text
+├── go/                   # go.mod, day01/main.go, ...
+└── rust/                 # Cargo.toml, src/bin/day01.rs, ...
+templates/                # starting point for a new day, per language
+justfile                  # run, new, input, check
+```
+
+- One year can hold several languages side by side; they all share `<year>/inputs/`.
+- Days are always named `dayNN` (zero-padded).
+- Every solution reads its puzzle input from **stdin**.
+
+## Usage
+
+Requires [`just`](https://github.com/casey/just) (`brew install just`).
+
+```bash
+just run 2023 go 5          # run day 5 against the real input
+just run 2024 rust 1 test   # run day 1 against the sample
+just new 2026 rust 1        # scaffold a day (creates the Cargo/Go project if needed)
+just input 2026 1           # download input; needs AOC_SESSION set to your session cookie
+just check                  # build/vet every project
+```
+
+Puzzle inputs are not committed, per the AoC author's request.
